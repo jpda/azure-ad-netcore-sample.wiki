@@ -20,4 +20,9 @@ At this point, save that up and we're done with the app, but we'll need to get c
 Head over to [consent] (https://github.com/jpda/azure-ad-netcore-sample/wiki/Azure-AD-Consent) to get that all sorted before moving on.
 
 ## Querying the graph
-Once consent has been granted, resolving group names is a simple graph API call to resolve the GUID to a group name.
+Once consent has been granted, resolving group names is a simple graph API call to resolve the GUID to a group name:
+
+- Request authorization code during initial sign-in
+- Consume code + swap for an access token
+- Call graph with access token
+- Add resolved group name to claimset of type Role
