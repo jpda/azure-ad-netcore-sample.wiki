@@ -1,0 +1,3 @@
+In some cases, group names may be required - either because of an existing process or portability between platforms. Regardless, we can do this pretty easily - instead of adding the group GUID to the roles claims, we can resolve the name of the group via the Graph API and put the group name in the roles claims.
+
+Be aware, however, that this will involve a new system, the Azure AD Graph or the Microsoft Graph, and as such we'll now need to request and use additional security tokens for calling those APIs. In nearly every case, we'll also need an Azure AD Administrator to consent to this before we can actually request tokens on behalf of a user, or app-only tokens to act as the application. < add consent link >
