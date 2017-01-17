@@ -1,21 +1,3 @@
-## Consent
-The consent flow is fairly straightforward - you'll need an AAD Administrator to sign-in to the app using a specific link, at which point they'll be prompted to consent to the additional permissions the app is requesting.
-
-But first, you'll need to add the permissions you need to your Azure AD app. Back in the portal...
-
-- Find your application + head to 'Required Permissions'
-- The Azure AD Graph is likely already listed - choose it, or add it if it is not
-- You can also elect to use the [Microsoft Graph] (https://graph.microsoft.io) as it's the newest endpoint and should be the main one going forward. If you go that route, you'll need to update a few pieces of the code accordingly (e.g., from graph.windows.net to graph.microsoft.com, as well as the request path). I'll update this over time to use the Microsoft graph instead of AAD's graph.
-- For our purposes, we only need two delegated permissions:
-```
-Sign in and read user profiles
-Access the directory as the signed-in user
-```
-![](https://raw.githubusercontent.com/jpda/azure-ad-netcore-sample/master/docs/images/2-permissions.png)
-
-At this point, save that up and we're done with the app. 
-
-## Consent
 If you're an AAD Admin, you can handle the next bit yourself. If not, you'll need to go get one. Even though it says in the portal that it doesn't need admin consent, it does. It's a change that for whatever reason isn't in the portal UI yet. 
 
 You'll need to construct a URL like this one:
