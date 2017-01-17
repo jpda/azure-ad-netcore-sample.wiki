@@ -14,7 +14,7 @@ Azure AD groups, as emitted in the tokens, *will only be the AAD GUIDs of the gr
 
 To enable group claims in your tokens, open the AAD Application manifest in the Azure portal and add 'All' or 'SecurityGroups' to the `groupMembershipClaims` property of your manifest. Save it - at this point, you'll have a new set of claims delivered in tokens during sign-in.
 
-< image >
+![](https://raw.githubusercontent.com/jpda/azure-ad-netcore-sample/master/docs/images/1-manifest.png)
 
 ## Dealing with group claims
 Group claims are received as the AAD GUID with claim type 'groups' - you can access them on the claimset however you would usually and make authorization decisions that way...but since we have this nice Authorize framework in MVC, wouldn't it be nice to reuse it?
