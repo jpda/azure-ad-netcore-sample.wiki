@@ -1,4 +1,3 @@
-# Groups + Authorization
 In the on-premises, Windows AD + Kerberos world, we've had it pretty easy - we can use the `Authorize[Role="AD Group"]` tag and quickly control access by group membership. Unfortunately, it required a load of infrastructure - DCs, KDCs, workstations, etc - and limited user choice and experience, as our app + device landscape becomes considerably more diverse. 
 
 In Azure AD, we have to play it a bit differently. We can (in order of long-term sustainability + maintainability):
