@@ -7,7 +7,7 @@ You'll need to add the permissions you need to your Azure AD app. Back in the po
 
 - Find your application + head to 'Required Permissions'
 - The Azure AD Graph is likely already listed - choose it, or add it if it is not
-- You can also elect to use the [Microsoft Graph] (https://graph.microsoft.io) as it's the newest endpoint and should be the main one going forward. If you go that route, you'll need to update a few pieces of the code accordingly (e.g., from graph.windows.net to graph.microsoft.com, as well as the request path). I'll update this over time to use the Microsoft graph instead of AAD's graph.
+- You can also elect to use the [Microsoft Graph](https://graph.microsoft.io) as it's the newest endpoint and should be the main one going forward. If you go that route, you'll need to update a few pieces of the code accordingly (e.g., from graph.windows.net to graph.microsoft.com, as well as the request path). I'll update this over time to use the Microsoft graph instead of AAD's graph.
 - For our purposes, we only need two delegated permissions:
 ```
 Sign in and read user profiles
@@ -17,7 +17,7 @@ Access the directory as the signed-in user
 
 At this point, save that up and we're done with the app, but we'll need to get consent handled before progressing to querying the graph.
 
-Head over to [consent] (https://github.com/jpda/azure-ad-netcore-sample/wiki/Azure-AD-Consent) to get that all sorted before moving on.
+Head over to [consent](https://github.com/jpda/azure-ad-netcore-sample/wiki/Azure-AD-Consent) to get that all sorted before moving on.
 
 ## Querying the graph
 Once consent has been granted, resolving group names is a simple graph API call to resolve the GUID to a group name:
