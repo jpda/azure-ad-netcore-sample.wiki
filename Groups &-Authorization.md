@@ -2,11 +2,11 @@ In the on-premises, Windows AD + Kerberos world, we've had it pretty easy - w
 
 In Azure AD, we have to play it a bit differently. We can (in order of long-term sustainability + maintainability):
 - Use [Azure AD Application Roles
-] (https://blogs.technet.microsoft.com/enterprisemobility/2014/12/18/azure-active-directory-now-with-group-claims-and-application-roles/)
+](https://blogs.technet.microsoft.com/enterprisemobility/2014/12/18/azure-active-directory-now-with-group-claims-and-application-roles/)
 - Use the raw group claims to make authorization decisions
 - Resolve the group claim names via the AAD or Microsoft Graph and keep our code the same
 
-Let's talk about the pros/cons here - clearly, for new development, you want to give Azure AD Application Roles a look. Here we're separating AD group membership from application role, which is a good thing - this keeps things flexible and since groups can be assigned to AAD App Roles, you can still get the same experience without a whole lot of extra effort (but keep in mind - group assignment requires Azure AD Premium).
+Let's talk about the pros/cons here - clearly, for new development, you want to give Azure AD Application Roles a look. Here we're separating AD group membership from application role, which is a good thing - this keeps things flexible and since groups can be assigned to AAD App Roles, you can still get the same experience without a whole lot of extra effort (but keep in mind - group assignment _requires_ Azure AD Premium).
 
 In other cases, especially if you're heavily invested in group management + membership (especially with a lot of integration points, push/pull from ERP, CRM, business systems, etc), perhaps groups are the best way forward. 
 
@@ -21,7 +21,7 @@ Group claims are received as the AAD GUID with claim type 'groups' - you can ac
 
 Without any additional or special permissions, you can add the group claims in as Role claims during sign-in. This way, you can use the authorization framework without any extra effort.
 
-In the [code] (https://github.com/jpda/azure-ad-netcore-sample/blob/master/src/azure-ad-netcore-sample/Startup.cs), you'll see a simple way of adding them all in a single statement:
+In the [code](https://github.com/jpda/azure-ad-netcore-sample/blob/master/src/azure-ad-netcore-sample/Startup.cs), you'll see a simple way of adding them all in a single statement:
 
 ```
 extraIdentity.AddClaims(groups.Select(x => new Claim(ClaimTypes.Role, x.Value)));
@@ -35,4 +35,4 @@ on a method/controller to make authorization decisions - pretty straightforward.
 
 None of this requires any additional permission within AAD, so you can do this right now without involving an Azure AD Administrator. 
 
-If you need to [resolve group names] (https://github.com/jpda/azure-ad-netcore-sample/wiki/Resolving-Group-Names), read on.
+If you need to [resolve group names](https://github.com/jpda/azure-ad-netcore-sample/wiki/Resolving-Group-Names), read on.
